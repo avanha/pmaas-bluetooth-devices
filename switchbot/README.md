@@ -82,6 +82,11 @@ service 0xFD3D:       77 40 e4        kind 'w', status, battery 0x64 = 100%
 * **Check against something else.** The first captures decoded plausibly but were 2.5 °C off because the unit had been in a hand. Put
   it beside a reference sensor and let it settle (10 to 15 minutes) before trusting a decode. Agreement to 0.2 °C is what a good
   decode looks like.
+* **A device's own app is the best reference, but compare only at a steady temperature.** The outdoor meter advertises its last
+  measurement, and the app reads a fresher one, so while the temperature is changing PMAAS trails the app (it read 1.2 °C high, then
+  0.6, then 0 as a unit moved from indoors to outdoors and the cooling slowed). It is lag, not a decoding error: PMAAS and the app
+  agreed exactly on humidity throughout, and on temperature (14.5 °C) once it was steady. Humidity is a whole number and the
+  temperature has one decimal, as in the app.
 * **macOS hides the address.** CoreBluetooth gives an application a per-machine UUID instead of an address, and `sbscan` below prints no
   address for that reason. Read it from the manufacturer data, bytes 0..5. (BlueZ and ESPHome proxies give the real address.)
 * **A device that advertises no name is never listed by the plugin**, unless its model implements `bluetooth.DefaultNamer`. This one
