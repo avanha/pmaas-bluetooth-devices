@@ -1,4 +1,4 @@
-// Package devices is every Bluetooth device model in this module, for the bluetooth plugin to recognise:
+// Package devices is every Bluetooth device model in this module, for the bluetooth plugin to recognize:
 //
 //	conf := bluetooth.NewPluginConfig()
 //	conf.Recognize(devices.All()...)

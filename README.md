@@ -4,10 +4,10 @@ advertises. A library like `pmaas-automations`, not a plugin: an assembly import
 
 ```go
 conf := bluetooth.NewPluginConfig()
-conf.Recognize(devices.All()...) // every model here: a newer version of this module recognises more devices
+conf.Recognize(devices.All()...) // every model here: a newer version of this module recognizes more devices
 
 // Config is only for what recognition can't give: a name, or a handle for an automation.
-conf.AddThermometer("A4:C1:38:CC:E2:F0", "Office")                  // a recognised thermometer, named
+conf.AddThermometer("A4:C1:38:CC:E2:F0", "Office")                  // a recognized thermometer, named
 conf.Add(inkbird.Thermometer("49:22:01:23:0A:1B", "Patio"))          // one that has to be said (see below)
 couch := bluecharm.Button("DD:88:00:00:3D:36", "Couch").            // also a handle: couch is a device.IButton
 	Single(bluetooth.MatchAnyIBeacon().WithMajor(0)).
@@ -20,9 +20,9 @@ when it starts.
 
 ## Packages
 
-* `govee`: `H5075` (the GVH5075 thermometer and hygrometer). Recognised from the service it lists.
+* `govee`: `H5075` (the GVH5075 thermometer and hygrometer). Recognized from the service it lists.
 * `inkbird`: `IBSTH`. Its name and reading are only in a scan response, which a passive scan never asks for, and the service it
-  lists is used by other gadgets, so it is not recognised on its own: configure it with `inkbird.Thermometer`, which also makes the
+  lists is used by other gadgets, so it is not recognized on its own: configure it with `inkbird.Thermometer`, which also makes the
   plugin scan actively now and then.
 * `switchbot`: `OutdoorMeter` (the W3400010 Indoor/Outdoor Thermo-Hygrometer). A passive broadcaster, recognized by the kind byte in its
   service data, and listed as `SwitchBot Outdoor Meter 4544` (the end of its address) until `switchbot.OutdoorThermometer` names it. See

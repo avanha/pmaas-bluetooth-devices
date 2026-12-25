@@ -49,7 +49,7 @@ func newButton() *bluecharm.BeaconButton {
 func TestSystemFrameParses(t *testing.T) {
 	got, ok := bluecharm.ParseSystem(bttest.Advert(t, address, systemFrame(0x67)).ServiceData)
 	if !ok {
-		t.Fatal("not recognised")
+		t.Fatal("not recognized")
 	}
 
 	// 0x0b is the model, 0x67 the battery (103%: over 100 on a good cell), then the address, and the firmware, 6.62.

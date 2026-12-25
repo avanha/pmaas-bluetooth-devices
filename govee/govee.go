@@ -25,7 +25,7 @@ func All() []bluetooth.DeviceModel {
 	return []bluetooth.DeviceModel{H5075}
 }
 
-// Thermometer names the GVH5075 at the address. It is recognised without this: it is for a name. It panics if the address is not
+// Thermometer names the GVH5075 at the address. It is recognized without this: it is for a name. It panics if the address is not
 // one.
 func Thermometer(address string, name string) bluetooth.ConfiguredDevice {
 	return bluetooth.ConfigureModel(H5075, address, name)
