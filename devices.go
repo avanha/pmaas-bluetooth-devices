@@ -11,6 +11,7 @@ import (
 	"github.com/avanha/pmaas-bluetooth-devices/bluecharm"
 	"github.com/avanha/pmaas-bluetooth-devices/govee"
 	"github.com/avanha/pmaas-bluetooth-devices/inkbird"
+	"github.com/avanha/pmaas-bluetooth-devices/switchbot"
 	"github.com/avanha/pmaas-spi/bluetooth"
 )
 
@@ -21,6 +22,7 @@ func All() []bluetooth.DeviceModel {
 	models = append(models, govee.All()...)
 	models = append(models, inkbird.All()...)
 	models = append(models, bluecharm.All()...)
+	models = append(models, switchbot.All()...)
 
 	return models
 }

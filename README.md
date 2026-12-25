@@ -24,6 +24,9 @@ when it starts.
 * `inkbird`: `IBSTH`. Its name and reading are only in a scan response, which a passive scan never asks for, and the service it
   lists is used by other gadgets, so it is not recognised on its own: configure it with `inkbird.Thermometer`, which also makes the
   plugin scan actively now and then.
+* `switchbot`: `OutdoorMeter` (the W3400010 Indoor/Outdoor Thermo-Hygrometer). A passive broadcaster, recognized by the kind byte in its
+  service data, and listed as `SwitchBot Outdoor Meter 4544` (the end of its address) until `switchbot.OutdoorThermometer` names it. See
+  `switchbot/README.md` for the frame layout, how to capture a new device, and how to add one.
 * `bluecharm` (KKM): `Button`, a BC011 Pro with its triggers set. Presses are iBeacon frames, one for each way of pressing; the
   battery is read from a System or an Eddystone-TLM frame.
 
@@ -44,6 +47,9 @@ type DeviceModel interface {
 type Device interface { Hear(a *AdvertisementEvent, now time.Time) Result } // one per device; owns its state
 ```
 
+* A model whose devices advertise no name can also implement `bluetooth.DefaultNamer` (`DefaultName(address) string`), so the plugin
+  lists a recognized unit under a name like "SwitchBot Outdoor Meter 4544" until the assembly names it. Without one, a device with no
+  name is not listed at all.
 * `Identify` sees the fields of everything heard of the device so far merged (a name in one advertisement, a service in another).
   Be strict: a service UUID alone is rarely unique.
 * `Rules` are what a source is asked to forward. Make them as narrow as one advertisement allows. Sensors are `Coalesce`; a
